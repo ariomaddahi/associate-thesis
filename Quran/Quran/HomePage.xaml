@@ -1,0 +1,59 @@
+﻿<Page
+    x:Class="Quran.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Quran"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    xmlns:data="using:Quran.Models"
+    Loaded="Page_Loaded" 
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid>
+        <Grid Name="GridViewGrid">
+            <GridView ItemsSource="{x:Bind QuranSurahs}" 
+                  IsItemClickEnabled="True"
+                  ItemClick="GridView_ItemClick">
+                <GridView.ItemTemplate>
+                    <DataTemplate x:DataType="data:Surah">
+                        <StackPanel HorizontalAlignment="Center" Margin="15" Width="110">
+                            <TextBlock FontSize="14" FontWeight="Bold" FontFamily="QuranTaha" Text="{x:Bind name}" HorizontalAlignment="Center" Margin="10,5,10,5" />
+                            <TextBlock FontSize="12" FontFamily="Comic Sans MS" Text="{x:Bind englishName}" HorizontalAlignment="Center" Margin="10,5,10,5" />
+                            <TextBlock FontSize="10" FontFamily="Comic Sans MS" Text="{x:Bind number}" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
+
+            <ProgressRing Name="HomePageProgressRing"
+                      Width="100"
+                      Height="100"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Foreground="#1db9fd" />
+
+            <StackPanel Name="CheckInternetStackPanel"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Visibility="Collapsed">
+                <TextBlock Text="Ooops..." FontSize="26" FontWeight="Bold" />
+                <TextBlock Text="Check Internet Connection!" FontSize="18" />
+                <Button x:Name="CheckInternetRefresh" Content="Refresh" Click="CheckInternetRefresh_Click" />
+            </StackPanel>
+
+            <StackPanel Name="CatchStackPanel"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Visibility="Collapsed">
+                <TextBlock Text="Ooops..." FontSize="26" FontWeight="Bold" />
+                <TextBlock Name="ExceptionTextBlock" FontSize="18" TextWrapping="Wrap" />
+                <Button x:Name="CatchRefresh" Content="Refresh" Click="CheckInternetRefresh_Click" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Name="FrameGrid">
+            <Frame x:Name="SurahFrame" />
+        </Grid>
+    </Grid>
+</Page>

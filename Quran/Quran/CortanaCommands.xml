@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?> 
+<VoiceCommands xmlns="http://schemas.microsoft.com/voicecommands/1.2">
+  <CommandSet xml:lang="en-us" Name="QuranCommandSet_en-us">
+    <!--<AppName> Quran </AppName>-->
+    <CommandPrefix> My App, </CommandPrefix>
+    <Example> Show Chapters </Example>
+
+    <Command Name="ShowChapters">
+      <Example> Show chapters </Example>
+      <ListenFor> show chapters </ListenFor>
+      <Feedback> Showing the chapters </Feedback>
+      <Navigate/>
+    </Command>
+    
+  <Command Name="GoToHelp">
+      <Example> Go to help </Example>
+      <ListenFor> go to help </ListenFor>
+      <Feedback> going to help </Feedback>
+      <Navigate/>
+    </Command>
+
+  </CommandSet>
+</VoiceCommands>

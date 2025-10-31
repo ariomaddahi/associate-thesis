@@ -1,0 +1,21 @@
+﻿<Page
+    x:Class="Quran.HelpPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Quran"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid>
+        <StackPanel Margin="10,0,0,0">
+            <TextBlock Text="Click on the verse to read." FontSize="18" TextWrapping="Wrap" />
+            <TextBlock Text="Click on More to see English and Pesian translates." FontSize="18" TextWrapping="Wrap" />
+            <TextBlock Text="You can use this commands in Cortana:" FontSize="24" TextWrapping="Wrap" />
+            <TextBlock Text="1. To open the app say: 'Hey Cortana, Open Quran'." FontSize="18" TextWrapping="Wrap" />
+            <TextBlock Text="2. To see chapters (surah) list say: 'Hey Cortana, show chapters on my app' or 'Hey Cortana, my app, show chapters'." FontSize="18" TextWrapping="Wrap" />
+            <TextBlock Text="3. To see help page say: 'Hey Cortana, go to help on my app' or 'Hey Cortana, my app, go to help'." FontSize="18" TextWrapping="Wrap" />
+        </StackPanel>
+    </Grid>
+</Page>

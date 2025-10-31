@@ -1,0 +1,220 @@
+﻿<Page
+    x:Class="Quran.SurahPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Quran"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    xmlns:data="using:Quran.Models"
+    Loaded="Page_Loaded"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid>
+        <Grid Name="SurahGrid">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="10">
+                <DropDownButton Name="MoreButton" Content="More" Visibility="Collapsed">
+                    <DropDownButton.Flyout>
+                        <MenuFlyout Placement="Bottom">
+                            <MenuFlyoutItem Name="QuranButton" Text="Quran" Click="QuranButton_Click" />
+                            <MenuFlyoutItem Name="EnButton" Text="EN" Click="EnButton_Click"/>
+                            <MenuFlyoutItem Name="FaButton" Text="فا" Click="FaButton_Click" />
+                        </MenuFlyout>
+                    </DropDownButton.Flyout>
+                </DropDownButton>
+            </StackPanel>
+
+            <ListView ItemsSource="{x:Bind SurahAyahs}"
+                      IsItemClickEnabled="True"
+                      ItemClick="ListView_ItemClick"
+                      HorizontalAlignment="Right"
+                      FlowDirection="RightToLeft"
+                      Grid.Row="1">
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="data:Ayah">
+                        <StackPanel HorizontalAlignment="Center" 
+                                    Margin="15">
+                            <TextBlock FontSize="24"
+                                       FontWeight="Bold" 
+                                       FontFamily="QuranTaha"
+                                       TextWrapping="Wrap"
+                                       HorizontalAlignment="Center">
+                            <Run Text="{x:Bind text}" />
+                            <Run Text="{x:Bind numberInSurah}" FontSize="18" FontWeight="Light"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <ProgressRing Name="SurahPageProgressRing"
+                          Width="100"
+                          Height="100"
+                          VerticalAlignment="Center"
+                          HorizontalAlignment="Center"
+                          Foreground="#1db9fd" 
+                          Grid.Row="1"/>
+
+            <StackPanel Name="CheckInternetStackPanel"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed"
+                        Grid.Row="1">
+                <TextBlock Text="Ooops..." FontSize="26" FontWeight="Bold" />
+                <TextBlock Text="Check Internet Connection!" FontSize="18" />
+                <Button Name="CheckInternetRefreshButton" Content="Refresh" Click="CheckInternetRefreshButton_Click" />
+            </StackPanel>
+
+            <StackPanel Name="CatchStackPanel"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed"
+                        Grid.Row="1">
+                <TextBlock Text="Ooops..." FontSize="26" FontWeight="Bold" />
+                <TextBlock Name="ExceptionTextBlock" FontSize="18" TextWrapping="Wrap" />
+                <Button Name="CatchRefreshButton" Content="Refresh" Click="CheckInternetRefreshButton_Click" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Name="EnTranslateGrid" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="10">
+                <DropDownButton Name="MoreButtonEnTranslateGrid" Content="More" Visibility="Collapsed">
+                    <DropDownButton.Flyout>
+                        <MenuFlyout Placement="Bottom">
+                            <MenuFlyoutItem Name="QuranButtonEnTranslateGrid" Text="Quran" Click="QuranButtonEnTranslateGrid_Click" />
+                            <MenuFlyoutItem Name="EnButtonEnTranslateGrid" Text="EN" Click="EnButtonEnTranslateGrid_Click" />
+                            <MenuFlyoutItem Name="FaButtonEnTranslateGrid" Text="فا" Click="FaButtonEnTranslateGrid_Click" />
+                        </MenuFlyout>
+                    </DropDownButton.Flyout>
+                </DropDownButton>
+            </StackPanel>
+
+            <ListView ItemsSource="{x:Bind SurahAyahsEnglish}"
+                      HorizontalAlignment="Left"
+                      FlowDirection="LeftToRight"
+                      Grid.Row="1">
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="data:Ayah">
+                        <StackPanel HorizontalAlignment="Center" 
+                                    Margin="15">
+                            <TextBlock FontSize="24"
+                                       FontWeight="Bold" 
+                                       FontFamily="Comic Sans MS"
+                                       TextWrapping="Wrap"
+                                       HorizontalAlignment="Center">
+                            <Run Text="{x:Bind text}" />
+                            <Run Text="{x:Bind numberInSurah}" FontSize="18" FontWeight="Light"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <ProgressRing Name="SurahPageProgressRingEnTranslateGrid"
+                          Width="100"
+                          Height="100"
+                          VerticalAlignment="Center"
+                          HorizontalAlignment="Center"
+                          Foreground="#1db9fd"
+                          Grid.Row="1" />
+
+            <StackPanel Name="CheckInternetStackPanelEnTranslateGrid"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed"
+                        Grid.Row="1">
+                <TextBlock Text="Ooops..." FontSize="26" FontWeight="Bold" />
+                <TextBlock Text="Check Internet Connection!" FontSize="18" />
+                <Button Name="CheckInternetRefreshButtonEnTranslateGrid" Content="Refresh" Click="CheckInternetRefreshButtonEnTranslateGrid_Click" />
+            </StackPanel>
+
+            <StackPanel Name="CatchStackPanelEnTranslateGrid"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed"
+                        Grid.Row="1">
+                <TextBlock Text="Ooops..." FontSize="26" FontWeight="Bold" />
+                <TextBlock Name="ExceptionTextBlockEnTranslateGrid" FontSize="18" TextWrapping="Wrap" />
+                <Button Name="CatchRefreshButtonEnTranslateGrid" Content="Refresh" Click="CheckInternetRefreshButtonEnTranslateGrid_Click" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Name="FaTranslateGrid" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="10">
+                <DropDownButton Name="MoreButtonFaTranslateGrid" Content="More" Visibility="Collapsed">
+                    <DropDownButton.Flyout>
+                        <MenuFlyout Placement="Bottom">
+                            <MenuFlyoutItem Name="QuranButtonFaTranslateGrid" Text="Quran" Click="QuranButtonFaTranslateGrid_Click" />
+                            <MenuFlyoutItem Name="EnButtonFaTranslateGrid" Text="EN" Click="EnButtonFaTranslateGrid_Click" />
+                            <MenuFlyoutItem Name="FaButtonFaTranslateGrid" Text="فا" Click="FaButtonFaTranslateGrid_Click" />
+                        </MenuFlyout>
+                    </DropDownButton.Flyout>
+                </DropDownButton>
+            </StackPanel>
+
+            <ListView ItemsSource="{x:Bind SurahAyahsPersian}"
+                      HorizontalAlignment="Right"
+                      FlowDirection="RightToLeft"
+                      Grid.Row="1">
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="data:Ayah">
+                        <StackPanel HorizontalAlignment="Center" 
+                                    Margin="15">
+                            <TextBlock FontSize="24"
+                                       FontWeight="Bold" 
+                                       FontFamily="B Koodak"
+                                       TextWrapping="Wrap"
+                                       HorizontalAlignment="Center">
+                            <Run Text="{x:Bind text}" />
+                            <Run Text="{x:Bind numberInSurah}" FontSize="18" FontWeight="Light"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <ProgressRing Name="SurahPageProgressRingFaTranslateGrid"
+                          Width="100"
+                          Height="100"
+                          VerticalAlignment="Center"
+                          HorizontalAlignment="Center"
+                          Foreground="#1db9fd"
+                          Grid.Row="1" />
+
+            <StackPanel Name="CheckInternetStackPanelFaTranslateGrid"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed"
+                        Grid.Row="1">
+                <TextBlock Text="Ooops..." FontSize="26" FontWeight="Bold" />
+                <TextBlock Text="Check Internet Connection!" FontSize="18" />
+                <Button Name="CheckInternetRefreshButtonFaTranslateGrid" Content="Refresh" Click="CheckInternetRefreshButtonFaTranslateGrid_Click" />
+            </StackPanel>
+
+            <StackPanel Name="CatchStackPanelFaTranslateGrid"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed"
+                        Grid.Row="1">
+                <TextBlock Text="Ooops..." FontSize="26" FontWeight="Bold" />
+                <TextBlock Name="ExceptionTextBlockFaTranslateGrid" FontSize="18" TextWrapping="Wrap" />
+                <Button Name="CatchRefreshButtonFaTranslateGrid" Content="Refresh" Click="CheckInternetRefreshButtonFaTranslateGrid_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>
